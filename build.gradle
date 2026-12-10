@@ -1,9 +1,9 @@
 plugins {
   id 'java'
-  id 'org.springframework.boot' version '3.4.0'
+  id 'org.springframework.boot' version '3.4.11'
   id 'io.spring.dependency-management' version '1.1.6'
   id 'org.graalvm.buildtools.native' version '0.10.3'
-  id 'org.cyclonedx.bom' version '1.10.0'
+  id 'org.cyclonedx.bom' version '3.6.1'
   id 'io.spring.javaformat' version '0.0.43'
   id "io.spring.nohttp" version "0.0.11"
 }
@@ -18,7 +18,7 @@ group = 'org.springframework.samples'
 version = '3.4.0'
 
 java {
-  sourceCompatibility = JavaVersion.VERSION_17
+  sourceCompatibility = JavaVersion.VERSION_25
 }
 
 repositories {
@@ -30,6 +30,11 @@ ext.springJavaformatCheckstyleVersion = "0.0.43"
 ext.webjarsLocatorLiteVersion = "1.0.1"
 ext.webjarsFontawesomeVersion = "4.7.0"
 ext.webjarsBootstrapVersion = "5.3.3"
+
+// spring-boot-starter-parent pins Byte Buddy 1.15.x, which rejects Java 25 class files
+// (major version 69); Mockito 5.20+ / Byte Buddy 1.17.7+ is required
+ext['mockito.version'] = '5.20.0'
+ext['byte-buddy.version'] = '1.17.7'
 
 dependencies {
   // Workaround for AOT issue (https://github.com/spring-projects/spring-framework/pull/33949) -->
