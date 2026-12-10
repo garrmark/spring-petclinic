@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.4.0</version>
+    <version>3.4.11</version>
     <relativePath></relativePath>
   </parent>
 
@@ -31,12 +31,16 @@
     <webjars-font-awesome.version>4.7.0</webjars-font-awesome.version>
 
     <checkstyle.version>10.20.1</checkstyle.version>
-    <jacoco.version>0.8.12</jacoco.version>
+    <jacoco.version>0.8.15</jacoco.version>
     <libsass.version>0.2.29</libsass.version>
     <lifecycle-mapping>1.0.0</lifecycle-mapping>
     <maven-checkstyle.version>3.6.0</maven-checkstyle.version>
     <nohttp-checkstyle.version>0.0.11</nohttp-checkstyle.version>
     <spring-format.version>0.0.43</spring-format.version>
+    <!-- spring-boot-starter-parent pins Byte Buddy 1.15.x, which rejects Java 25 class
+         files (major version 69); Mockito 5.20+ / Byte Buddy 1.17.7+ is required -->
+    <mockito.version>5.20.0</mockito.version>
+    <byte-buddy.version>1.17.7</byte-buddy.version>
 
   </properties>
 
