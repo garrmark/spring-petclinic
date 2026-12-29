@@ -30,16 +30,10 @@ jobs:
       - name: Build with Maven Wrapper
         env:
           NO_COLOR: "1"
-          LAB_PKG_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TERM: dumb
         run: |
           set -o pipefail
-          cat > "$RUNNER_TEMP/lab-settings.xml" <<XML
-          <settings><servers><server><id>lab</id><username>x-access-token</username><password>\${env.LAB_PKG_TOKEN}</password></server></servers>
-          <profiles><profile><id>lab</id><repositories><repository><id>lab</id><url>https://maven.pkg.github.com/garrmark/spring-petclinic</url></repository></repositories></profile></profiles>
-          <activeProfiles><activeProfile>lab</activeProfile></activeProfiles></settings>
-          XML
-          ./mvnw -B -s "$RUNNER_TEMP/lab-settings.xml" -DskipTests test-compile 2>&1 | tee "${{ github.workspace }}/build.log"
+          ./mvnw -B verify 2>&1 | tee "${{ github.workspace }}/build.log"
 
 
       # Lab-only (prodsim-tng Recipe A): self-hosted runner + private CA bundle
