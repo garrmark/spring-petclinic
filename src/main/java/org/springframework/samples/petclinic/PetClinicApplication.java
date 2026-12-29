@@ -34,5 +34,4 @@ public class PetClinicApplication {
 		SpringApplication.run(PetClinicApplication.class, args);
 	}
 
-	int lin1097Broken = "not a number";
 }
