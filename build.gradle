@@ -88,3 +88,13 @@ checkFormatAotTest.enabled = false
 
 formatAot.enabled = false
 formatAotTest.enabled = false
+
+// Added by Lineai: another dependency brings in org.apache.tomcat.embed:tomcat-embed-core 10.1.33, which has a security advisory.
+// The constraint raises it and can go once that dependency ships a fixed version.
+dependencies {
+    constraints {
+        add('implementation', 'org.apache.tomcat.embed:tomcat-embed-core:10.1.62') {
+            because('security fix: org.apache.tomcat.embed:tomcat-embed-core 10.1.33 is vulnerable')
+        }
+    }
+}
